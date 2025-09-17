@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeKaMoLo - Luyện tập trật tự từ tiếng Đức</title>
+    <link rel="preload" href="assets/styles.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="assets/styles.min.css"></noscript>
+    <link rel="preload" href="js/app.js" as="script">
+</head>
+<body>
+    <header>
+        <h1>TeKaMoLo Trainer</h1>
+        <p>Luyện tập trật tự từ trong câu tiếng Đức: <strong>Te</strong>mporal → <strong>Ka</strong>usal → <strong>Mo</strong>dal → <strong>Lo</strong>kal</p>
+    </header>
+
+    <!-- TeKaMoLo Rules Explanation -->
+    <section id="tekamolo-rules" class="rules-section">
+        <h2>📚 Quy tắc TeKaMoLo</h2>
+        <div class="rules-grid">
+            <div class="rule-item temporal">
+                <div class="rule-icon">⏰</div>
+                <div class="rule-content">
+                    <h3>Te - Temporal</h3>
+                    <p><strong>Wann?</strong> (Khi nào?)</p>
+                    <p class="rule-example">heute, morgen, gestern, um 8 Uhr</p>
+                </div>
+            </div>
+            <div class="rule-item kausal">
+                <div class="rule-icon">🔍</div>
+                <div class="rule-content">
+                    <h3>Ka - Kausal</h3>
+                    <p><strong>Warum?</strong> (Tại sao?)</p>
+                    <p class="rule-example">wegen, für, trotz, aus Liebe</p>
+                </div>
+            </div>
+            <div class="rule-item modal">
+                <div class="rule-icon">🎯</div>
+                <div class="rule-content">
+                    <h3>Mo - Modal</h3>
+                    <p><strong>Wie?</strong> (Thế nào?)</p>
+                    <p class="rule-example">zusammen, allein, schnell, mit Freunden</p>
+                </div>
+            </div>
+            <div class="rule-item lokal">
+                <div class="rule-icon">📍</div>
+                <div class="rule-content">
+                    <h3>Lo - Lokal</h3>
+                    <p><strong>Wohin?</strong> (Đi đâu?)</p>
+                    <p class="rule-example">zur Schule, nach Hause, ins Kino</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <section id="level-selection">
+            <label for="level-select">Chọn cấp độ:</label>
+            <select id="level-select">
+                <option value="A1">A1 - Cơ bản</option>
+                <option value="A2">A2 - Sơ cấp</option>
+                <option value="B1">B1 - Trung cấp</option>
+                <option value="B2">B2 - Trung cao</option>
+            </select>
+        </section>
+
+        <section id="exercise-area">
+            <div id="vietnamese-sentence">
+                <h2>Câu tiếng Việt:</h2>
+                <p id="sentence-display">Nhấn "Tạo câu" để bắt đầu</p>
+            </div>
+            
+            <button id="generate-btn">Tạo câu</button>
+
+            <div id="user-input" class="input-section">
+                <label for="german-input" class="input-label">
+                    <span class="label-text">Dịch sang tiếng Đức</span>
+                    <span class="char-count" id="char-count">0/300</span>
+                </label>
+                
+                <div class="input-container">
+                    <textarea 
+                        id="german-input" 
+                        class="german-input" 
+                        placeholder="Nhập câu tiếng Đức của bạn..."
+                        maxlength="300"
+                        rows="3"
+                    ></textarea>
+                    <button id="check-btn" class="btn-check" disabled>
+                        Kiểm tra
+                    </button>
+                </div>
+                
+                <div class="input-hint">
+                    💡 Nhớ thứ tự: <strong>Te</strong>mporal → <strong>Ka</strong>usal → <strong>Mo</strong>dal → <strong>Lo</strong>kal
+                </div>
+            </div>
+
+            <div id="feedback-area" style="display: none;">
+                <h3>Phản hồi:</h3>
+                <div id="feedback-content"></div>
+                <div id="model-answer">
+                    <h4>Câu mẫu:</h4>
+                    <p id="model-variants"></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="controls">
+            <button id="new-sentence-btn" style="display: none;">Câu khác</button>
+            <button id="summary-btn">Xem tổng kết</button>
+            <button id="clear-history-btn">Xóa lịch sử</button>
+            <button id="check-ai-btn" style="background-color: #007bff; color: white;">Kiểm tra AI</button>
+        </section>
+
+        <section id="progress-stats" class="stats-display">
+            <h3>Thống kê luyện tập</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-label">Cấp độ hiện tại:</span>
+                    <span id="current-level-display" class="stat-value">A1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Bài tập đã làm:</span>
+                    <span id="exercises-completed" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Độ chính xác:</span>
+                    <span id="current-accuracy" class="stat-value">0%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Chuỗi đúng:</span>
+                    <span id="streak-counter" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Trạng thái AI:</span>
+                    <span id="api-status" class="stat-value connected">AI hoạt động</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="loading-indicator" id="loading-indicator">
+            <p>Đang tải...</p>
+        </div>
+
+        <section id="summary-modal" style="display: none;">
+            <div class="modal-content">
+                <h3>Tổng kết luyện tập</h3>
+                <div id="summary-stats"></div>
+                <button id="close-summary-btn">Đóng</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Load scripts directly -->
+    <script src="js/keyManager.js"></script>
+    <script src="js/performance.js"></script>
+    <script src="js/models.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/analyzer.js"></script>
+    <script src="js/geminiClient.js"></script>
+    <script src="js/feedback.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
